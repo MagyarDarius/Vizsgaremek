@@ -1,6 +1,83 @@
-FrontEnd: Dárius
-BackEnd: Bence
-1. Oldalak:
-	-Főoldal
-	-időpontfoglalás mindegyikhez (műszaki, eredet, szerviz stb...)
-	-
+Oldalak
+	Főoldal: -nyitóképes szekció, rövid bemutatkozás, "Időpontfoglalás" gomb, nyitvatartás, elérhetőségek
+		-Szolgáltatások: olajcsere, fékjavítás, diagnosztika, gumiabroncs, klímaszerviz, műszaki vizsga előkészítés, mindegyiknél hozzávetőleges ár és időtartam
+		-Időpontfoglalás: a projekt fő oldala
+
+	Admin oldal:
+
+Foglalási oldal
+
+Űrlap mezők:
+
+	-Név, telefonszám, e-mail
+	-Autó adatai: márka, típus, évjárat, rendszám
+	-Szolgáltatás típusa (legördülő menü a szolgáltatások listájából)
+	-Kívánt dátum és időpont
+	-Hiba leírása (szövegmező)
+
+Logika:
+
+Időpontok, pl. óránként 8:00 és 16:00 között
+A már foglalt időpontok nem választhatók
+Hétvégére és múltbeli dátumra nem lehet foglalni
+Validáció: kötelező mezők, helyes e-mail és telefonszám formátum
+Visszaigazoló üzenet a küldés után
+
+-Admin felület
+	Bejelentkezés (egyszerű felhasználónév és jelszó)
+	Foglalások táblázata státuszokkal: Függőben, Visszaigazolva, Kész, Lemondva
+	Gombok a foglalás visszaigazolására, lemondására vagy törlésére
+	Szűrés dátum vagy státusz szerint
+
+Technológiák
+
+A Vite + Tailwind CSS párost javaslom a frontendhez, a backendhez pedig Node.js + Express-t, a foglalások tárolására SQLite-ot (egyszerű, nem kell hozzá szerver) vagy JSON fájlokat. Ha a tanárod konkrét technológiát kér, azt használd.
+
+Teendőlista
+
+1. fázis: Tervezés
+
+[ ] A szerelőműhely nevének, logójának és színeinek kiválasztása
+[ ] Az oldalak megrajzolása papíron vagy Figmában
+[ ] A szolgáltatások és árak listájának megírása
+[ ] Az adatbázis megtervezése (foglalások tábla: id, név, telefon, e-mail, autó, szolgáltatás, dátum, időpont, leírás, státusz)
+
+2. fázis: Frontend
+
+[ ] A projekt felállítása (Vite, Tailwind)
+[ ] Közös navigációs sáv és lábléc elkészítése
+[ ] Főoldal elkészítése
+[ ] Szolgáltatások oldal elkészítése
+[ ] Foglalási űrlap elkészítése
+[ ] Rólunk és Kapcsolat oldal elkészítése
+[ ] Reszponzív kialakítás (mobile first)
+
+3. fázis: Backend
+
+[ ] Express és adatbázis beállítása
+[ ] API végpont foglalás létrehozásához
+[ ] API végpont egy adott nap foglalt időpontjainak lekéréséhez
+[ ] Admin bejelentkezés és védett útvonalak
+[ ] Admin végpontok a foglalások listázásához és módosításához
+
+4. fázis: Összekötés
+
+[ ] A foglalási űrlap összekötése az API-val
+[ ] Csak a szabad időpontok megjelenítése
+[ ] Az admin oldal elkészítése
+[ ] Hiba- és sikerüzenetek hozzáadása
+
+5. fázis: Befejezés
+
+[ ] Mindennek a tesztelése (hibás adatok, dupla foglalás, mobil nézet)
+[ ] Hibajavítás és a design csiszolása
+[ ] Dokumentáció megírása
+[ ] A bemutató előkészítése
+
+Extra ötletek, ha marad idő
+
+E-mailes visszaigazolás foglalás után (Nodemailer)
+Árbecslő vagy "mi a baj az autóddal?" útmutató
+Sötét mód
+Többnyelvűség
+Az ügyfél egy linkkel lemondhatja a foglalását
